@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { navItems } from "@/lib/nav";
-import { brandName, siteConfig } from "@/config/site";
+import { advisorName, brandName, siteConfig } from "@/config/site";
 import type { Locale } from "@/i18n/routing";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { PhoneIcon } from "./icons";
@@ -32,13 +32,20 @@ export function Header() {
       }`}
     >
       <div className="container-luxe flex h-20 items-center justify-between py-3">
-        <Link href="/" className="flex flex-col leading-tight">
-          <span className="text-display text-lg md:text-xl text-cream">
+        <Link href="/" className="flex flex-col gap-1 leading-tight">
+          <span className="text-display text-lg font-bold text-cream md:text-xl">
             {brandName[locale]}
+          </span>
+          <span className="flex flex-wrap items-center gap-x-2 text-xs font-semibold text-cream/90 md:text-sm">
+            <span>{advisorName[locale]}</span>
+            <span aria-hidden="true" className="text-gold">·</span>
+            <span dir="ltr" className="font-bold text-gold">
+              {siteConfig.phone.displayLatin}
+            </span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-6 lg:flex">
+        <nav className="hidden items-center gap-3 xl:flex">
           {navItems.map((item) => {
             const active =
               pathname === item.href || pathname.startsWith(item.href + "/");
@@ -59,7 +66,7 @@ export function Header() {
         <div className="flex items-center gap-3">
           <a
             href={`tel:${siteConfig.phone.tel}`}
-            className="hidden items-center gap-2 rounded-full border border-gold px-4 py-2 text-xs text-gold transition-colors hover:bg-gold hover:text-ink md:inline-flex"
+            className="hidden items-center gap-2 rounded-full border border-gold px-4 py-2 text-sm font-bold text-gold transition-colors hover:bg-gold hover:text-ink md:inline-flex"
           >
             <PhoneIcon className="size-4" />
             <span dir="ltr">{siteConfig.phone.displayLatin}</span>
@@ -71,7 +78,7 @@ export function Header() {
             type="button"
             aria-label={t("menu")}
             onClick={() => setOpen((v) => !v)}
-            className="flex size-10 items-center justify-center rounded-full border border-line text-cream lg:hidden"
+            className="flex size-10 items-center justify-center rounded-full border border-line text-cream xl:hidden"
           >
             <span className="relative flex h-3 w-5 flex-col justify-between">
               <span
@@ -88,7 +95,7 @@ export function Header() {
 
       {/* Mobile menu */}
       <div
-        className={`lg:hidden overflow-hidden border-t border-line bg-ink/95 backdrop-blur-md transition-[max-height] duration-500 ${
+        className={`xl:hidden overflow-hidden border-t border-line bg-ink/95 backdrop-blur-md transition-[max-height] duration-500 ${
           open ? "max-h-[80vh]" : "max-h-0"
         }`}
       >
@@ -106,7 +113,7 @@ export function Header() {
           <div className="flex items-center justify-between pt-4">
             <a
               href={`tel:${siteConfig.phone.tel}`}
-              className="inline-flex items-center gap-2 text-sm text-gold"
+              className="inline-flex items-center gap-2 text-sm font-bold text-gold"
               dir="ltr"
             >
               <PhoneIcon className="size-4" />

@@ -47,7 +47,7 @@ export async function Footer() {
             <li>
               <a
                 href={`tel:${siteConfig.phone.tel}`}
-                className="flex items-center gap-2 text-muted transition-colors hover:text-gold"
+                className="flex items-center gap-2 text-base font-bold text-cream transition-colors hover:text-gold"
               >
                 <PhoneIcon className="size-4 text-gold" />
                 <span dir="ltr">{siteConfig.phone.displayLatin}</span>
@@ -73,20 +73,6 @@ export async function Footer() {
               >
                 <TelegramIcon className="size-4 text-gold" />
                 Telegram
-              </a>
-            </li>
-            <li className="border-t border-line pt-3">
-              <a
-                href={`tel:${siteConfig.colleague.phone.tel}`}
-                className="flex items-center gap-2 text-muted transition-colors hover:text-gold"
-              >
-                <PhoneIcon className="size-4 text-gold" />
-                <span>
-                  {siteConfig.colleague.name[locale]}
-                  <span className="text-cream/50"> · {tc("roleColleague")}</span>
-                  <br />
-                  <span dir="ltr">{siteConfig.colleague.phone.displayLatin}</span>
-                </span>
               </a>
             </li>
             <li className="flex items-center gap-2 text-muted">

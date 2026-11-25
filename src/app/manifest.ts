@@ -4,9 +4,9 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Javad Asadi Real Estate — Sari",
-    short_name: "Javad Asadi",
-    description: "Real Estate Advisor in Sari & Mazandaran",
+    name: "ملاک برتر",
+    short_name: "ملاک برتر",
+    description: "مشاور تخصصی املاک در ساری و مازندران",
     start_url: "/fa",
     display: "standalone",
     background_color: "#0b0b0c",

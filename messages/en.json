@@ -6,6 +6,7 @@
     "listings": "Properties",
     "owners": "Owners",
     "buyers": "Buyers",
+    "search": "Search Request",
     "collaboration": "Partnership",
     "testimonials": "Testimonials",
     "blog": "Journal",
@@ -16,6 +17,7 @@
     "consult": "Request Advisory",
     "listProperty": "List a Property",
     "requestBuy": "Request a Purchase",
+    "requestSearch": "Request a Property Search",
     "exclusiveSale": "Exclusive Sale Partnership",
     "viewOpportunities": "View Opportunities",
     "requestConsult": "Request Advisory",
@@ -28,7 +30,7 @@
     "readMore": "Read More"
   },
   "hero": {
-    "eyebrow": "Eng. Javad Asadi — Real Estate Advisor in Sari & Mazandaran",
+    "eyebrow": "Mellak Bartar | Real Estate Advisor in Sari & Mazandaran",
     "title": "Beyond a transaction — a confident choice for your future",
     "subtitle": "Specialized, confidential and professional deals in landmark land, luxury villas, industrial assets and investment opportunities.",
     "scroll": "Explore"
@@ -36,7 +38,7 @@
   "intro": {
     "eyebrow": "Introduction",
     "title": "An advisor, not a middleman",
-    "body": "I am Eng. Javad Asadi, a specialized real estate advisor in Sari and Mazandaran. My work is not merely posting listings — it is identifying genuine opportunities, precise property analysis, professional negotiation, and managing the deal to the final moment. With deep market knowledge and access to off-market opportunities, I introduce the value of your asset to the right market professionally and confidentially.",
+    "body": "I am Javad Asadi, a specialized real estate advisor in Sari and Mazandaran. My work is not merely posting listings — it is identifying genuine opportunities, precise property analysis, professional negotiation, and managing the deal to the final moment. With deep market knowledge and access to off-market opportunities, I introduce the value of your asset to the right market professionally and confidentially.",
     "cta": "More about me"
   },
   "specialties": {
@@ -51,7 +53,7 @@
     "empty": "No listings are publicly displayed right now. Contact me for exclusive opportunities."
   },
   "why": {
-    "eyebrow": "Why Eng. Javad Asadi?",
+    "eyebrow": "Why Javad Asadi?",
     "title": "Why owners and investors trust me",
     "items": [
       { "title": "Deep market knowledge", "body": "A precise read of the Sari and Mazandaran market and realistic pricing." },
@@ -90,7 +92,7 @@
     "eyebrow": "For owners",
     "title": "If you own a valuable property",
     "lead": "I can manage the sale of your property professionally, confidentially and expertly.",
-    "body": "Land, villa, factory, commercial and office property, construction-partnership land, and large, unique estates — submit your property's initial details and I will contact you shortly.",
+    "body": "Land, villas, factories, commercial and office properties, construction-partnership land, and unique estates — complete the form to prepare a WhatsApp message. You can attach photos and documents in WhatsApp yourself.",
     "types": ["Land", "Villa", "Factory", "Commercial", "Office", "Partnership land", "Large & unique estates"],
     "formTitle": "List a property for sale"
   },
@@ -98,8 +100,15 @@
     "eyebrow": "For buyers",
     "title": "Looking for a special property?",
     "lead": "Register your needs and I will present opportunities that match your budget and goal.",
-    "body": "Many of the best opportunities are never advertised publicly. By submitting a purchase request, you gain access to a network of exclusive listings.",
+    "body": "Many opportunities are not publicly advertised. Your request is not saved on this website; WhatsApp opens with a prepared message for you to review and send.",
     "formTitle": "Request a purchase"
+  },
+  "searchPage": {
+    "eyebrow": "Property search request",
+    "title": "Find the property you have in mind",
+    "lead": "Tell me what you are looking for, and I will follow up on suitable options.",
+    "body": "This request is not stored on the website. WhatsApp opens with a prepared message, and it is sent only if you review it and tap Send.",
+    "formTitle": "Request a property search"
   },
   "collaboration": {
     "eyebrow": "Partnership",
@@ -141,10 +150,9 @@
     "locationLabel": "Location",
     "location": "Sari, Mazandaran Province, Iran",
     "formTitle": "Advisory form",
-    "teamTitle": "Our team",
+    "teamTitle": "Direct contact",
     "roleLead": "Lead advisor",
-    "roleColleague": "Colleague",
-    "callAction": "Call",
+      "callAction": "Call",
     "whatsappAction": "WhatsApp"
   },
   "form": {
@@ -154,27 +162,31 @@
     "propertyType": "Property type",
     "cityRegion": "City & region",
     "area": "Area (sqm)",
+    "askingPrice": "Asking price",
+    "deedStatus": "Deed status",
     "budget": "Budget",
     "purpose": "Purchase purpose",
     "needs": "Specific needs",
     "description": "Description",
     "collaborationType": "Preferred collaboration",
     "uploads": "Upload images & documents",
-    "uploadsHint": "You can send images and documents directly in the WhatsApp chat.",
+    "uploadsHint": "This form does not upload files. After WhatsApp opens, attach any images or documents in the chat and send them yourself.",
     "message": "Your message",
     "selectOption": "Select",
-    "submit": "Send via WhatsApp",
+    "submit": "Open WhatsApp with prepared message",
     "sending": "Opening WhatsApp…",
-    "success": "A WhatsApp chat opened with your details. Please send it and I will reply promptly.",
+    "success": "WhatsApp opened with a prepared message. Review it and tap Send yourself; this website does not send or save your details.",
     "error": "Could not open WhatsApp. Please call me directly.",
-    "waIntro": "New request from Javad Asadi Real Estate website",
+    "waIntro": "New request from Mellak Bartar website",
     "kind": {
       "contact": "Contact & consultation",
       "owner": "List a property for sale",
       "buyer": "Property purchase request",
+      "search": "Property search request",
       "collaboration": "Contractual partnership"
     },
     "requiredNote": "Fields marked with * are required.",
+    "manualSendNote": "Your details are not stored on this website. WhatsApp will open with a prepared message; review it and tap Send yourself. It is not sent automatically.",
     "invalid": "Please complete the required fields correctly.",
     "purposeOptions": ["Living", "Investment", "Construction partnership", "Commercial use", "Other"],
     "collaborationOptions": ["Exclusive sale", "Contractual partnership", "Advisory", "Other"]
@@ -190,7 +202,7 @@
   },
   "meta": {
     "home": {
-      "title": "Javad Asadi | Real Estate Advisor, Sari & Mazandaran",
+      "title": "Mellak Bartar | Real Estate Advisor, Sari & Mazandaran",
       "description": "Specialized real estate advisor in Sari and Mazandaran: land, forest and luxury villas, industrial, coastal properties and investment opportunities — professional and confidential."
     },
     "about": {
@@ -212,6 +224,10 @@
     "buyers": {
       "title": "Request a Purchase | For Buyers",
       "description": "Curated, off-market opportunities matched to your budget and goal in Sari and Mazandaran."
+    },
+    "search": {
+      "title": "Property Search Request | Mellak Bartar",
+      "description": "Tell us what property you are looking for in Sari and Mazandaran. Prepare a WhatsApp message and send it yourself."
     },
     "collaboration": {
       "title": "Contractual Partnership & Exclusive Sales | Javad Asadi",

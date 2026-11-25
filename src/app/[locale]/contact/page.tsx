@@ -32,12 +32,6 @@ export default async function ContactPage({
       phone: siteConfig.phone,
       whatsapp: siteConfig.whatsapp,
     },
-    {
-      name: siteConfig.colleague.name[locale],
-      role: t("contact.roleColleague"),
-      phone: siteConfig.colleague.phone,
-      whatsapp: siteConfig.colleague.whatsapp,
-    },
   ];
 
   const channels = [
@@ -125,14 +119,14 @@ export default async function ContactPage({
               {t("contact.teamTitle")}
             </h2>
           </Reveal>
-          <div className="mx-auto grid max-w-3xl gap-6 sm:grid-cols-2">
+          <div className="mx-auto grid max-w-xl gap-6">
             {team.map((m, i) => (
               <Reveal key={m.name} delay={i * 0.1}>
                 <div className="flex h-full flex-col gap-5 rounded-2xl border border-line bg-ink p-6 text-center">
                   <div>
-                    <p className="text-display text-xl text-cream">{m.name}</p>
+                    <p className="text-display text-2xl font-bold text-cream">{m.name}</p>
                     <p className="mt-1 text-sm text-gold">{m.role}</p>
-                    <p className="mt-2 text-sm text-muted" dir="ltr">
+                    <p className="mt-3 text-xl font-extrabold text-gold" dir="ltr">
                       {m.phone.displayLatin}
                     </p>
                   </div>

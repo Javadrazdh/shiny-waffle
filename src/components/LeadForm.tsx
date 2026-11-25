@@ -5,9 +5,9 @@ import { useTranslations } from "next-intl";
 import { CheckIcon } from "./icons";
 import { siteConfig } from "@/config/site";
 
-type FormType = "contact" | "owner" | "buyer" | "collaboration";
+type FormType = "contact" | "owner" | "buyer" | "search" | "collaboration";
 
-type FieldKind = "text" | "tel" | "email" | "number" | "textarea" | "select" | "files";
+type FieldKind = "text" | "tel" | "email" | "number" | "textarea" | "select";
 
 interface FieldDef {
   name: string;
@@ -30,9 +30,10 @@ const fieldsByType: Record<FormType, FieldDef[]> = {
     { name: "propertyType", labelKey: "propertyType", kind: "select", required: true, optionsKey: "owners.types" },
     { name: "cityRegion", labelKey: "cityRegion", kind: "text", required: true },
     { name: "area", labelKey: "area", kind: "number" },
+    { name: "askingPrice", labelKey: "askingPrice", kind: "text" },
+    { name: "deedStatus", labelKey: "deedStatus", kind: "text" },
     { name: "collaborationType", labelKey: "collaborationType", kind: "select", optionsKey: "form.collaborationOptions" },
     { name: "description", labelKey: "description", kind: "textarea" },
-    { name: "uploads", labelKey: "uploads", kind: "files" },
   ],
   buyer: [
     { name: "name", labelKey: "name", kind: "text", required: true },
@@ -40,6 +41,16 @@ const fieldsByType: Record<FormType, FieldDef[]> = {
     { name: "propertyType", labelKey: "propertyType", kind: "select", required: true, optionsKey: "owners.types" },
     { name: "cityRegion", labelKey: "cityRegion", kind: "text", required: true },
     { name: "budget", labelKey: "budget", kind: "text" },
+    { name: "purpose", labelKey: "purpose", kind: "select", optionsKey: "form.purposeOptions" },
+    { name: "needs", labelKey: "needs", kind: "textarea" },
+  ],
+  search: [
+    { name: "name", labelKey: "name", kind: "text", required: true },
+    { name: "phone", labelKey: "phone", kind: "tel", required: true },
+    { name: "propertyType", labelKey: "propertyType", kind: "select", required: true, optionsKey: "owners.types" },
+    { name: "cityRegion", labelKey: "cityRegion", kind: "text", required: true },
+    { name: "budget", labelKey: "budget", kind: "text" },
+    { name: "area", labelKey: "area", kind: "number" },
     { name: "purpose", labelKey: "purpose", kind: "select", optionsKey: "form.purposeOptions" },
     { name: "needs", labelKey: "needs", kind: "textarea" },
   ],
@@ -81,15 +92,17 @@ export function LeadForm({ formType }: { formType: FormType }) {
 
     const lines: string[] = [`${t("waIntro")} (${t(`kind.${formType}`)})`];
     for (const field of fields) {
-      if (field.kind === "files") continue;
       const value = (data.get(field.name) as string)?.trim();
       if (value) lines.push(`${t(field.labelKey)}: ${value}`);
     }
     const text = encodeURIComponent(lines.join("\n"));
     const url = `${siteConfig.whatsapp}?text=${text}`;
 
-    const opened = window.open(url, "_blank", "noopener,noreferrer");
-    if (!opened) {
+    const whatsappWindow = window.open("about:blank", "_blank");
+    if (whatsappWindow) {
+      whatsappWindow.opener = null;
+      whatsappWindow.location.href = url;
+    } else {
       // Popup blocked — fall back to navigating the current tab.
       window.location.href = url;
     }
@@ -120,7 +133,7 @@ export function LeadForm({ formType }: { formType: FormType }) {
 
       <div className="grid gap-5 md:grid-cols-2">
         {fields.map((field) => {
-          const full = field.kind === "textarea" || field.kind === "files";
+          const full = field.kind === "textarea";
           return (
             <div
               key={field.name}
@@ -156,18 +169,6 @@ export function LeadForm({ formType }: { formType: FormType }) {
                     </option>
                   ))}
                 </select>
-              ) : field.kind === "files" ? (
-                <>
-                  <input
-                    id={field.name}
-                    name={field.name}
-                    type="file"
-                    multiple
-                    accept="image/*,application/pdf"
-                    className="rounded-xl border border-line bg-ink px-4 py-3 text-sm text-muted outline-none transition-colors file:me-4 file:rounded-full file:border-0 file:bg-gold file:px-4 file:py-1.5 file:text-ink focus:border-gold"
-                  />
-                  <span className="text-xs text-muted">{t("uploadsHint")}</span>
-                </>
               ) : (
                 <input
                   id={field.name}
@@ -184,6 +185,12 @@ export function LeadForm({ formType }: { formType: FormType }) {
       </div>
 
       <p className="text-xs text-muted">{t("requiredNote")}</p>
+      {formType === "owner" || formType === "search" ? (
+        <p className="text-xs leading-relaxed text-muted">{t("uploadsHint")}</p>
+      ) : null}
+      <p className="rounded-xl border border-gold/20 bg-ink px-4 py-3 text-sm leading-relaxed text-cream/80">
+        {t("manualSendNote")}
+      </p>
 
       {status === "error" ? (
         <p className="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-300">

@@ -2,6 +2,7 @@ export const navItems = [
   { key: "about", href: "/about" },
   { key: "services", href: "/services" },
   { key: "listings", href: "/listings" },
+  { key: "search", href: "/search" },
   { key: "owners", href: "/owners" },
   { key: "buyers", href: "/buyers" },
   { key: "collaboration", href: "/collaboration" },

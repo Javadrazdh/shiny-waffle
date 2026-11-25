@@ -1,8 +1,11 @@
 import Image from "@/components/Img";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { LinkButton } from "@/components/ui";
+import { advisorName, siteConfig } from "@/config/site";
+import type { Locale } from "@/i18n/routing";
 
 export async function Hero() {
+  const locale = (await getLocale()) as Locale;
   const t = await getTranslations("hero");
   const tc = await getTranslations("cta");
 
@@ -36,6 +39,19 @@ export async function Hero() {
           >
             {t("subtitle")}
           </p>
+          <a
+            href={`tel:${siteConfig.phone.tel}`}
+            aria-label={`${advisorName[locale]} ${siteConfig.phone.displayLatin}`}
+            className="animate-fade-up mt-7 inline-flex flex-col gap-1 rounded-xl border border-gold/50 bg-ink/55 px-5 py-4 transition-colors hover:bg-ink/80"
+            style={{ animationDelay: "0.25s" }}
+          >
+            <span className="text-lg font-bold text-cream md:text-xl">
+              {advisorName[locale]}
+            </span>
+            <span className="text-xl font-extrabold tracking-wide text-gold md:text-2xl" dir="ltr">
+              {siteConfig.phone.displayLatin}
+            </span>
+          </a>
           <div
             className="animate-fade-up mt-10 flex flex-wrap gap-3"
             style={{ animationDelay: "0.3s" }}
@@ -49,8 +65,8 @@ export async function Hero() {
             <LinkButton href="/buyers" variant="outline">
               {tc("requestBuy")}
             </LinkButton>
-            <LinkButton href="/collaboration" variant="ghost">
-              {tc("exclusiveSale")}
+            <LinkButton href="/search" variant="ghost">
+              {tc("requestSearch")}
             </LinkButton>
           </div>
         </div>

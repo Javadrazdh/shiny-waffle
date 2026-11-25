@@ -4,6 +4,7 @@ import { getListings } from "@/content";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { ListingCard } from "@/components/ListingCard";
+import { LinkButton } from "@/components/ui";
 import { pageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata({
@@ -55,6 +56,11 @@ export default async function ListingsPage({
           <p className="mt-10 text-center text-sm text-muted">
             {t("listingsPage.detailsNote")}
           </p>
+          <div className="mt-8 flex justify-center">
+            <LinkButton href="/search" variant="gold" withArrow>
+              {t("cta.requestSearch")}
+            </LinkButton>
+          </div>
         </div>
       </section>
     </>
