@@ -1,36 +1,16 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MOLAK BARTAR — GitHub Pages edition
 
-## Getting Started
+Persian, RTL-first static website for MOLAK BARTAR (مولاک برتر), exported for GitHub Pages under `/shiny-waffle/`.
 
-First, run the development server:
+## Static-site limits
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+This edition has no API, database, saved submissions, admin dashboard, member login, or OTP. The public opportunities list intentionally contains no records. Forms only prepare Persian WhatsApp messages and open `https://wa.me/989122703669?text=…` after the visitor submits; the visitor must review and send the message in WhatsApp. The site does not send or store anything automatically.
+
+## Local build
+
+```sh
+npm ci
+NEXT_PUBLIC_SITE_URL=https://javadrazdh.github.io/shiny-waffle NEXT_PUBLIC_BASE_PATH=/shiny-waffle npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The static output is written to `out/`. `.github/workflows/deploy.yml` retains the existing GitHub Pages build-and-deploy workflow. No push or publication is part of local preparation.
