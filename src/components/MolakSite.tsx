@@ -85,21 +85,37 @@ function Opportunities() {
 function FormPage({ kind, title, submitted, onSubmit }: { kind: string; title: string; submitted: boolean; onSubmit: (event: FormEvent<HTMLFormElement>) => void }) {
   const isMembership = kind === "membership";
   const isFeedback = kind === "feedback";
+  const isBuyOrPartnership = kind === "buy" || kind === "buy_exchange" || kind === "development_partnership";
   return <main className="container page-pad"><div className="form-layout"><aside className="form-aside"><div className="eyebrow eyebrow-light">{isMembership ? "PROFESSIONAL MEMBERSHIP" : isFeedback ? "YOUR FEEDBACK MATTERS" : "OPPORTUNITY SUBMISSION"}</div><h1>{title}</h1><p>{isMembership ? "برای آشنایی با زمینهٔ فعالیت و درخواست عضویت در شبکه، اطلاعات حرفه‌ای خود را بنویسید." : isFeedback ? "پیشنهاد یا بازخورد خود را دربارهٔ سایت و تجربهٔ استفاده با ما در میان بگذارید." : "فرم را با اطلاعات لازم تکمیل کنید. هیچ‌یک از داده‌ها در این وب‌سایت ذخیره نمی‌شود."}</p><div className="aside-rule"/><div className="aside-note"><span>نکتهٔ مهم</span><p>با فشردن دکمه، واتساپ باز می‌شود و متن پیام از پیش آماده خواهد بود. برای ارسال نهایی باید در خود واتساپ تأیید کنید.</p></div><a className="aside-back" href={href("/opportunities/")}>مشاهدهٔ فرصت‌های عمومی <span>↗</span></a></aside>
     <section className="form-card"><div className="form-card-heading"><span className="step-number">01</span><div><h2>اطلاعات درخواست</h2><p>فیلدهای ستاره‌دار را تکمیل کنید.</p></div></div>
-      {submitted && <p className="notice" role="status">اگر واتساپ باز نشد، تنظیمات بازشدن پیوندهای خارجی را بررسی کنید. در هر صورت، اطلاعات اینجا ذخیره نشده است.</p>}
-      <form className="request-form" onSubmit={onSubmit}>
-        {isMembership ? <>
-          <Field label="نام و نام خانوادگی" name="name" required placeholder="نام شما"/><Field label="شمارهٔ موبایل" name="phone" required type="tel" placeholder="۰۹۱۲…"/><SelectField label="نقش حرفه‌ای" name="role" required options={[["سازنده","سازنده"],["سرمایه‌گذار","سرمایه‌گذار"],["خریدار","خریدار"],["همکار حرفه‌ای","همکار حرفه‌ای"]]}/><Field label="مجموعه یا شرکت" name="organization" placeholder="اختیاری"/><Field label="استان" name="province" defaultValue="مازندران" required/><Field label="شهر" name="city"/><TextField label="تجربه و حوزهٔ فعالیت" name="experience" required placeholder="زمینهٔ تخصص و سابقهٔ کاری خود را بنویسید…"/>
-        </> : isFeedback ? <>
-          <SelectField label="موضوع بازخورد" name="area" options={[["home","صفحهٔ خانه"],["forms","فرم‌ها"],["opportunities","فرصت‌ها"],["membership","عضویت"],["mobile","نمایش موبایل"],["other","سایر"]]}/><SelectField label="امتیاز شما" name="rating" options={[["","بدون امتیاز"],["5","۵ از ۵"],["4","۴ از ۵"],["3","۳ از ۵"],["2","۲ از ۵"],["1","۱ از ۵"]]}/><TextField label="پیام شما" name="message" required placeholder="چه چیزی را بهتر کنیم؟"/><Field label="راه تماس (اختیاری)" name="contact" placeholder="ایمیل یا شمارهٔ تماس"/>
-        </> : <>
-          <Field label="عنوان کوتاه" name="title" required placeholder="مثلاً ملک یا درخواست موردنظر"/><Field label="نوع ملک" name="propertyType" placeholder="زمین، ویلا، آپارتمان…"/><SelectField label="محدودهٔ مکانی" name="locationScope" options={[["شهر","شهر"],["استان","استان"],["سراسر ایران","سراسر کشور"]]}/><Field label="استان" name="province" defaultValue="مازندران"/><Field label="شهر" name="city"/><Field label="حداقل قیمت (تومان)" name="priceMin" inputMode="numeric" placeholder="اختیاری"/><Field label="حداکثر قیمت (تومان)" name="priceMax" inputMode="numeric" placeholder="اختیاری"/><Field label="حداقل متراژ (مترمربع)" name="areaMin" inputMode="decimal"/><Field label="حداکثر متراژ (مترمربع)" name="areaMax" inputMode="decimal"/><TextField label="شرح فرصت یا درخواست" name="description" required placeholder="موقعیت، مشخصات، نیازها و جزئیات مهم…"/><TextField label="شرایط معامله یا معاوضه" name="dealTerms" placeholder="اختیاری"/><Field label="پیوند عکس یا ویدئو" name="mediaUrl" type="url" placeholder="https://…"/><Field label="نام تماس" name="contactName" required/><Field label="شمارهٔ تماس" name="contactPhone" required type="tel" placeholder="۰۹۱۲…"/><SelectField label="مخاطب اصلی" name="audience" options={[["خریداران","خریداران"],["سازندگان","سازندگان"],["سرمایه‌گذاران","سرمایه‌گذاران"],["همکاران حرفه‌ای","همکاران حرفه‌ای"]]}/><SelectField label="میزان جزئیات در پیام واتساپ" name="privacyLevel" options={[["جزئیات کامل در پیام","جزئیات کامل در پیام"],["فقط اطلاعات اولیه؛ ادامه در تماس","فقط اطلاعات اولیه؛ ادامه در تماس"],["از ذکر اطلاعات حساس خودداری می‌کنم","از ذکر اطلاعات حساس خودداری می‌کنم"]]}/>
-        </>}
-        <label className="consent"><input name="consent" type="checkbox" required/><span>می‌دانم این فرم چیزی را ذخیره نمی‌کند؛ با ادامه، متن درخواست در واتساپ باز می‌شود و ارسال نهایی با من است.</span></label>
-        <button className="button button-primary submit-button" type="submit">بازکردن واتساپ با متن پیام <span>↗</span></button>
-        <p className="form-privacy">از واردکردن رمز، اطلاعات بانکی، مدارک هویتی یا جزئیات حساس خودداری کنید. فرم صرفاً متن را برای انتقال به واتساپ آماده می‌کند.</p>
-      </form>
+    {submitted && <p className="notice" role="status">اگر واتساپ باز نشد، تنظیمات بازشدن پیوندهای خارجی را بررسی کنید. در هر صورت، اطلاعات اینجا ذخیره نشده است.</p>}
+    <form className="request-form" onSubmit={onSubmit}>
+      {isMembership ? <>
+        <Field label="نام و نام خانوادگی" name="name" required placeholder="نام شما"/><Field label="شمارهٔ موبایل" name="phone" required type="tel" placeholder="۰۹۱۲…"/><SelectField label="نقش حرفه‌ای" name="role" required options={[["سازنده","سازنده"],["سرمایه‌گذار","سرمایه‌گذار"],["خریدار","خریدار"],["همکار حرفه‌ای","همکار حرفه‌ای"]]}/><Field label="مجموعه یا شرکت" name="organization" placeholder="اختیاری"/><Field label="استان" name="province" defaultValue="مازندران" required/><Field label="شهر" name="city"/><TextField label="تجربه و حوزهٔ فعالیت" name="experience" required placeholder="زمینهٔ تخصص و سابقهٔ کاری خود را بنویسید…"/>
+      </> : isFeedback ? <>
+        <SelectField label="موضوع بازخورد" name="area" options={[["home","صفحهٔ خانه"],["forms","فرم‌ها"],["opportunities","فرصت‌ها"],["membership","عضویت"],["mobile","نمایش موبایل"],["other","سایر"]]}/><SelectField label="امتیاز شما" name="rating" options={[["","بدون امتیاز"],["5","۵ از ۵"],["4","۴ از ۵"],["3","۳ از ۵"],["2","۲ از ۵"],["1","۱ از ۵"]]}/><TextField label="پیام شما" name="message" required placeholder="چه چیزی را بهتر کنیم؟"/><Field label="راه تماس (اختیاری)" name="contact" placeholder="ایمیل یا شمارهٔ تماس"/>
+      </> : <>
+        <Field label="عنوان کوتاه" name="title" required={!isBuyOrPartnership} placeholder="مثلاً ملک یا درخواست موردنظر"/>
+        <Field label="نوع ملک" name="propertyType" placeholder="زمین، ویلا، آپارتمان…"/>
+        <SelectField label="محدودهٔ مکانی" name="locationScope" options={isBuyOrPartnership ? [["","بدون انتخاب"],["شهر","شهر"],["استان","استان"],["سراسر ایران","سراسر کشور"]] : [["شهر","شهر"],["استان","استان"],["سراسر ایران","سراسر کشور"]]}/>
+        <Field label="استان" name="province" defaultValue={isBuyOrPartnership ? undefined : "مازندران"}/>
+        <Field label="شهر" name="city"/>
+        <Field label="حداقل قیمت (تومان)" name="priceMin" inputMode="numeric" placeholder="اختیاری"/>
+        <Field label="حداکثر قیمت (تومان)" name="priceMax" inputMode="numeric" placeholder="اختیاری"/>
+        <Field label="حداقل متراژ (مترمربع)" name="areaMin" inputMode="decimal"/>
+        <Field label="حداکثر متراژ (مترمربع)" name="areaMax" inputMode="decimal"/>
+        <TextField label="شرح فرصت یا درخواست" name="description" required={!isBuyOrPartnership} placeholder="موقعیت، مشخصات، نیازها و جزئیات مهم…"/>
+        <TextField label="شرایط معامله یا معاوضه" name="dealTerms" placeholder="اختیاری"/>
+        <Field label="پیوند عکس یا ویدئو" name="mediaUrl" type="url" placeholder="https://…"/>
+        <Field label="نام تماس" name="contactName" required/>
+        <Field label="شمارهٔ تماس" name="contactPhone" required type="tel" placeholder="۰۹۱۲…"/>
+        <SelectField label="مخاطب اصلی" name="audience" options={isBuyOrPartnership ? [["","بدون انتخاب"],["خریداران","خریداران"],["سازندگان","سازندگان"],["سرمایه‌گذاران","سرمایه‌گذاران"],["همکاران حرفه‌ای","همکاران حرفه‌ای"]] : [["خریداران","خریداران"],["سازندگان","سازندگان"],["سرمایه‌گذاران","سرمایه‌گذاران"],["همکاران حرفه‌ای","همکاران حرفه‌ای"]]}/>
+        <SelectField label="میزان جزئیات در پیام واتساپ" name="privacyLevel" options={isBuyOrPartnership ? [["","بدون انتخاب"],["جزئیات کامل در پیام","جزئیات کامل در پیام"],["فقط اطلاعات اولیه؛ ادامه در تماس","فقط اطلاعات اولیه؛ ادامه در تماس"],["از ذکر اطلاعات حساس خودداری می‌کنم","از ذکر اطلاعات حساس خودداری می‌کنم"]] : [["جزئیات کامل در پیام","جزئیات کامل در پیام"],["فقط اطلاعات اولیه؛ ادامه در تماس","فقط اطلاعات اولیه؛ ادامه در تماس"],["از ذکر اطلاعات حساس خودداری می‌کنم","از ذکر اطلاعات حساس خودداری می‌کنم"]]}/>
+      </>}
+      <label className="consent"><input name="consent" type="checkbox" required={!isBuyOrPartnership}/><span>می‌دانم این فرم چیزی را ذخیره نمی‌کند؛ با ادامه، متن درخواست در واتساپ باز می‌شود و ارسال نهایی با من است.{isBuyOrPartnership ? " (اختیاری)" : ""}</span></label>
+      <button className="button button-primary submit-button" type="submit">بازکردن واتساپ با متن پیام <span>↗</span></button>
+      <p className="form-privacy">از واردکردن رمز، اطلاعات بانکی، مدارک هویتی یا جزئیات حساس خودداری کنید. فرم صرفاً متن را برای انتقال به واتساپ آماده می‌کند.</p>
+    </form>
     </section></div></main>;
 }
 
