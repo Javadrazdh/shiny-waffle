@@ -29,7 +29,7 @@ export default function MolakSite({ route }: Props) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const entries = Array.from(formData.entries()).filter(([, value]) => String(value).trim() !== "");
-    const details = entries.map(([key, value]) => `${fieldNames[key] || key}: ${String(value).trim()}`).join("\n");
+    const details = entries.map(([key, value]) => `${fieldNames[key] || saleFieldNames[key] || key}: ${String(value).trim()}`).join("\n");
     const message = `سلام، برای «${title}» در وب‌سایت ${"MOLAK BARTAR | مولاک برتر"} درخواست دارم.\n\n${details}\n\nاین پیام در وب‌سایت ذخیره نشده و فقط با اقدام من در واتساپ ارسال خواهد شد.`;
     setFormSentToWhatsApp(true);
     window.location.assign(`${WHATSAPP}${encodeURIComponent(message)}`);
@@ -44,6 +44,10 @@ export default function MolakSite({ route }: Props) {
 
 const fieldNames: Record<string, string> = {
   name: "نام و نام خانوادگی", phone: "شمارهٔ تماس", role: "نقش حرفه‌ای", organization: "مجموعه یا شرکت", province: "استان", city: "شهر", experience: "حوزهٔ فعالیت و تجربه", area: "موضوع بازخورد", rating: "امتیاز", message: "متن بازخورد", contact: "راه تماس", title: "عنوان کوتاه", propertyType: "نوع ملک", locationScope: "محدودهٔ مکانی", priceMin: "حداقل قیمت (تومان)", priceMax: "حداکثر قیمت (تومان)", areaMin: "حداقل متراژ (مترمربع)", areaMax: "حداکثر متراژ (مترمربع)", description: "شرح فرصت", dealTerms: "شرایط معامله یا معاوضه", mediaUrl: "پیوند عکس یا ویدئو", contactName: "نام تماس", contactPhone: "شمارهٔ تماس", audience: "مخاطبان موردنظر", privacyLevel: "سطح محرمانگی", consent: "موافقت با ارسال درخواست",
+};
+
+const saleFieldNames: Record<string, string> = {
+  totalArea: "متراژ کل (مترمربع)", totalPrice: "قیمت کل (تومان)", pricePerMeter: "قیمت هر مترمربع (تومان)", yearBuilt: "سال ساخت", bedrooms: "تعداد خواب", floor: "طبقه", facadePosition: "وضعیت نسبت به نما", unitCount: "تعداد واحد در کل", unitsPerFloor: "تعداد واحد در هر طبقه", address: "نشانی", buildingName: "نام آپارتمان", ownerName: "نام مالک", ownerPhone: "شمارهٔ تماس مالک",
 };
 
 function Shell({ children, active }: { children: ReactNode; active?: string }) {
@@ -94,8 +98,7 @@ function FormPage({ kind, title, submitted, onSubmit }: { kind: string; title: s
         <Field label="نام و نام خانوادگی" name="name" required placeholder="نام شما"/><Field label="شمارهٔ موبایل" name="phone" required type="tel" placeholder="۰۹۱۲…"/><SelectField label="نقش حرفه‌ای" name="role" required options={[["سازنده","سازنده"],["سرمایه‌گذار","سرمایه‌گذار"],["خریدار","خریدار"],["همکار حرفه‌ای","همکار حرفه‌ای"]]}/><Field label="مجموعه یا شرکت" name="organization" placeholder="اختیاری"/><Field label="استان" name="province" defaultValue="مازندران" required/><Field label="شهر" name="city"/><TextField label="تجربه و حوزهٔ فعالیت" name="experience" required placeholder="زمینهٔ تخصص و سابقهٔ کاری خود را بنویسید…"/>
       </> : isFeedback ? <>
         <SelectField label="موضوع بازخورد" name="area" options={[["home","صفحهٔ خانه"],["forms","فرم‌ها"],["opportunities","فرصت‌ها"],["membership","عضویت"],["mobile","نمایش موبایل"],["other","سایر"]]}/><SelectField label="امتیاز شما" name="rating" options={[["","بدون امتیاز"],["5","۵ از ۵"],["4","۴ از ۵"],["3","۳ از ۵"],["2","۲ از ۵"],["1","۱ از ۵"]]}/><TextField label="پیام شما" name="message" required placeholder="چه چیزی را بهتر کنیم؟"/><Field label="راه تماس (اختیاری)" name="contact" placeholder="ایمیل یا شمارهٔ تماس"/>
-      </> : <>
-        <Field label="عنوان کوتاه" name="title" required={!isBuyOrPartnership} placeholder="مثلاً ملک یا درخواست موردنظر"/>
+      </> : kind === "sale" ? <SaleFields /> : <>
         <Field label="نوع ملک" name="propertyType" placeholder="زمین، ویلا، آپارتمان…"/>
         <SelectField label="محدودهٔ مکانی" name="locationScope" options={isBuyOrPartnership ? [["","بدون انتخاب"],["شهر","شهر"],["استان","استان"],["سراسر ایران","سراسر کشور"]] : [["شهر","شهر"],["استان","استان"],["سراسر ایران","سراسر کشور"]]}/>
         <Field label="استان" name="province" defaultValue={isBuyOrPartnership ? undefined : "مازندران"}/>
@@ -117,6 +120,66 @@ function FormPage({ kind, title, submitted, onSubmit }: { kind: string; title: s
       <p className="form-privacy">از واردکردن رمز، اطلاعات بانکی، مدارک هویتی یا جزئیات حساس خودداری کنید. فرم صرفاً متن را برای انتقال به واتساپ آماده می‌کند.</p>
     </form>
     </section></div></main>;
+}
+
+function SaleFields() {
+  const [propertyType, setPropertyType] = useState("");
+  const [totalArea, setTotalArea] = useState("");
+  const [totalPrice, setTotalPrice] = useState("");
+  const areaValue = parseLocalizedNumber(totalArea);
+  const priceValue = parseLocalizedNumber(totalPrice);
+  const pricePerMeter = areaValue > 0 && priceValue > 0
+    ? new Intl.NumberFormat("fa-IR", { maximumFractionDigits: 0 }).format(Math.round(priceValue / areaValue))
+    : "";
+  const isResidential = propertyType === "ویلایی" || propertyType === "آپارتمان";
+
+  return <>
+    <label className="field"><span>نوع ملک<i> *</i></span><select name="propertyType" required value={propertyType} onChange={(event) => setPropertyType(event.target.value)}>
+      <option value="">انتخاب نوع ملک</option>
+      <option value="ویلایی">ویلایی</option>
+      <option value="آپارتمان">آپارتمان</option>
+      <option value="مغازه تجاری">مغازه تجاری</option>
+      <option value="واحد پزشکی">واحد پزشکی</option>
+      <option value="زمین">زمین</option>
+      <option value="مشارکت">مشارکت</option>
+      <option value="کارخانه">کارخانه</option>
+      <option value="کارگاه">کارگاه</option>
+      <option value="سوله">سوله</option>
+      <option value="سایر املاک">سایر املاک</option>
+    </select></label>
+    <label className="field"><span>متراژ کل (مترمربع)<i> *</i></span><input name="totalArea" inputMode="decimal" pattern="[0-9۰-۹٠-٩,٬٫. ]+" title="فقط عدد وارد کنید" required value={totalArea} onChange={(event) => setTotalArea(event.target.value)} placeholder="مثلاً ۲۵۰"/></label>
+    <label className="field"><span>قیمت کل (تومان)<i> *</i></span><input name="totalPrice" inputMode="numeric" pattern="[0-9۰-۹٠-٩,٬٫. ]+" title="فقط عدد وارد کنید" required value={totalPrice} onChange={(event) => setTotalPrice(event.target.value)} placeholder="قیمت کل ملک"/></label>
+    <label className="field"><span>قیمت هر مترمربع (محاسبهٔ خودکار)</span><input name="pricePerMeter" readOnly value={pricePerMeter} placeholder="قیمت کل ÷ متراژ کل"/></label>
+    <Field label="سال ساخت" name="yearBuilt" inputMode="numeric" placeholder="مثلاً ۱۴۰۲"/>
+    <SelectField label="محدودهٔ مکانی" name="locationScope" options={[["","بدون انتخاب"],["شهر","شهر"],["استان","استان"],["سراسر ایران","سراسر کشور"]]}/>
+    <Field label="استان" name="province" placeholder="اختیاری"/>
+    <Field label="شهر" name="city" placeholder="اختیاری"/>
+    {isResidential && <>
+      <Field label="تعداد خواب" name="bedrooms" inputMode="numeric" placeholder="اختیاری"/>
+      <Field label="طبقهٔ چندم" name="floor" inputMode="numeric" placeholder="اختیاری"/>
+      <SelectField label="آیا ملک پشت به نماست؟" name="facadePosition" options={[["","بدون انتخاب"],["بله","بله"],["خیر","خیر"]]}/>
+      <Field label="تعداد واحد در کل" name="unitCount" inputMode="numeric" placeholder="اختیاری"/>
+      <Field label="تعداد واحد در هر طبقه" name="unitsPerFloor" inputMode="numeric" placeholder="اختیاری"/>
+    </>}
+    {propertyType === "آپارتمان" && <Field label="نام آپارتمان" name="buildingName" placeholder="اختیاری"/>}
+    <TextField label="نشانی" name="address" placeholder="نشانی ملک را وارد کنید…"/>
+    <Field label="نام مالک" name="ownerName" required placeholder="نام مالک"/>
+    <Field label="شماره تماس مالک" name="ownerPhone" required type="tel" placeholder="۰۹۱۲…"/>
+    <TextField label="توضیحات تکمیلی ملک" name="description" placeholder="ویژگی‌ها یا نکته‌های مهم ملک (اختیاری)"/>
+    <TextField label="شرایط معامله" name="dealTerms" placeholder="اختیاری"/>
+    <Field label="پیوند عکس یا ویدئو" name="mediaUrl" type="url" placeholder="https://…"/>
+    <SelectField label="مخاطب اصلی" name="audience" options={[["","بدون انتخاب"],["خریداران","خریداران"],["سازندگان","سازندگان"],["سرمایه‌گذاران","سرمایه‌گذاران"],["همکاران حرفه‌ای","همکاران حرفه‌ای"]]}/>
+    <SelectField label="میزان جزئیات در پیام واتساپ" name="privacyLevel" options={[["","بدون انتخاب"],["جزئیات کامل در پیام","جزئیات کامل در پیام"],["فقط اطلاعات اولیه؛ ادامه در تماس","فقط اطلاعات اولیه؛ ادامه در تماس"],["از ذکر اطلاعات حساس خودداری می‌کنم","از ذکر اطلاعات حساس خودداری می‌کنم"]]}/>
+  </>;
+}
+
+function parseLocalizedNumber(value: string): number {
+  const asciiDigits = value
+    .replace(/[۰-۹]/g, (digit) => String(digit.charCodeAt(0) - 0x06f0))
+    .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x0660));
+  const normalized = asciiDigits.replace(/[٬،,\s]/g, "").replace(/٫/g, ".").replace(/[^\d.]/g, "");
+  const parsed = Number(normalized);
+  return Number.isFinite(parsed) ? parsed : 0;
 }
 
 function Field({ label, name, required, placeholder, type = "text", defaultValue, inputMode }: { label: string; name: string; required?: boolean; placeholder?: string; type?: string; defaultValue?: string; inputMode?: "text" | "numeric" | "decimal" }) {
