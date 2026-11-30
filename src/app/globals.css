@@ -5,3 +5,6 @@
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62)}.art-caption{z-index:1}
+
+.contact-stamp{display:flex;align-items:center;justify-content:center;gap:.45rem;min-height:48px;padding:.65rem 1rem;font-family:Tahoma,Arial,sans-serif;font-size:1rem;font-weight:700;line-height:1.6;text-align:center}.contact-stamp-top{background:var(--navy);color:#fff;border-bottom:2px solid var(--gold)}.contact-stamp-bottom{background:var(--navy);color:var(--gold-light);border-top:1px solid rgb(255 255 255/.14)}.contact-stamp-number{direction:ltr;unicode-bidi:isolate;font-family:Tahoma,Arial,sans-serif;font-size:1rem;font-weight:800;letter-spacing:.035em;font-variant-numeric:lining-nums}.contact-stamp-top .contact-stamp-number{color:var(--gold-light)}
+@media(max-width:700px){.contact-stamp{min-height:50px;font-size:1rem}.contact-stamp-number{font-size:1.02rem}.contact-stamp-bottom{margin-bottom:calc(5.2rem + env(safe-area-inset-bottom))}}

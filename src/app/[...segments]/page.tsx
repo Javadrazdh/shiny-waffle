@@ -21,5 +21,21 @@ export function generateStaticParams() {
 
 export default async function StaticRoutePage({ params }: { params: Promise<{ segments: string[] }> }) {
   const { segments } = await params;
-  return <MolakSite route={segments.join("/")} />;
+  const route = segments.join("/");
+
+  if (route !== "fa") return <MolakSite route={route} />;
+
+  return (
+    <>
+      <div className="contact-stamp contact-stamp-top" aria-label="اسدی 09122703669">
+        <span className="contact-stamp-name">اسدی</span>{" "}
+        <b className="contact-stamp-number" dir="ltr">09122703669</b>
+      </div>
+      <MolakSite route={route} />
+      <div className="contact-stamp contact-stamp-bottom" aria-label="اسدی 09122703669">
+        <span className="contact-stamp-name">اسدی</span>{" "}
+        <b className="contact-stamp-number" dir="ltr">09122703669</b>
+      </div>
+    </>
+  );
 }
